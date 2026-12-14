@@ -2,6 +2,14 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
+const WAVE_PATHS = [
+  "M -40 190 Q 120 110 280 175 T 600 155 T 840 185",
+  "M -40 205 Q 130 125 290 190 T 610 170 T 840 200",
+  "M -40 220 Q 140 140 300 205 T 620 185 T 840 215",
+  "M -40 235 Q 150 155 310 220 T 630 200 T 840 230",
+  "M -40 175 Q 110 95 270 160 T 590 140 T 840 170",
+];
+
 export function HeroBannerLoop() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -11,163 +19,90 @@ export function HeroBannerLoop() {
         className="h-full w-full fill-none"
         viewBox="0 0 800 320"
         preserveAspectRatio="xMidYMid slice"
-        aria-label="Edge AI and Embedded Systems signal telemetry banner"
+        aria-label="Atmospheric signal wave banner"
       >
         <defs>
-          <radialGradient id="hero-banner-glow" cx="50%" cy="50%" r="60%">
-            <stop offset="0%" stopColor="#00698c" stopOpacity="0.22" />
-            <stop offset="60%" stopColor="#00698c" stopOpacity="0.04" />
+          <radialGradient id="hero-wave-glow" cx="52%" cy="48%" r="55%">
+            <stop offset="0%" stopColor="#00698c" stopOpacity="0.28" />
+            <stop offset="55%" stopColor="#00698c" stopOpacity="0.06" />
             <stop offset="100%" stopColor="#080807" stopOpacity="0" />
           </radialGradient>
           <pattern
-            id="hero-pcb-grid"
-            width="32"
-            height="32"
+            id="hero-dot-matrix"
+            width="24"
+            height="24"
             patternUnits="userSpaceOnUse"
           >
-            <path
-              d="M 32 0 L 0 0 0 32"
-              stroke="#ffffff"
-              strokeOpacity="0.04"
-              strokeWidth="0.75"
-            />
+            <circle cx="1" cy="1" r="0.8" fill="#ffffff" fillOpacity="0.08" />
           </pattern>
         </defs>
 
-        {/* Base Grid & Ambient Glow */}
         <rect width="800" height="320" fill="#080807" />
-        <rect width="800" height="320" fill="url(#hero-pcb-grid)" />
-        <rect width="800" height="320" fill="url(#hero-banner-glow)" />
+        <rect width="800" height="320" fill="url(#hero-dot-matrix)" />
+        <rect width="800" height="320" fill="url(#hero-wave-glow)" />
 
-        {/* Left PCB Bus Traces */}
-        <g stroke="#00698c" strokeOpacity="0.4" strokeWidth="1.2">
-          <path d="M 0 76 H 130 L 165 110 H 260" />
-          <path d="M 0 112 H 105 L 140 146 H 260" />
-          <path d="M 0 208 H 110 L 145 174 H 260" />
-          <path d="M 0 244 H 135 L 170 210 H 260" />
-        </g>
-
-        {/* Right PCB Bus Traces */}
-        <g stroke="#00698c" strokeOpacity="0.4" strokeWidth="1.2">
-          <path d="M 800 76 H 670 L 635 110 H 540" />
-          <path d="M 800 112 H 695 L 660 146 H 540" />
-          <path d="M 800 208 H 690 L 655 174 H 540" />
-          <path d="M 800 244 H 665 L 630 210 H 540" />
-        </g>
-
-        {/* Animated Signal Packets on Traces */}
-        {!shouldReduceMotion && (
-          <g stroke="#38bdf8" strokeWidth="1.6" strokeLinecap="round">
-            <motion.path
-              d="M 0 76 H 130 L 165 110 H 260"
-              strokeDasharray="18 260"
-              animate={{ strokeDashoffset: [278, 0] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.path
-              d="M 0 244 H 135 L 170 210 H 260"
-              strokeDasharray="18 260"
-              animate={{ strokeDashoffset: [278, 0] }}
-              transition={{
-                duration: 3.8,
-                delay: 0.7,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-            <motion.path
-              d="M 800 112 H 695 L 660 146 H 540"
-              strokeDasharray="18 260"
-              animate={{ strokeDashoffset: [278, 0] }}
-              transition={{
-                duration: 3.5,
-                delay: 0.3,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-            <motion.path
-              d="M 800 208 H 690 L 655 174 H 540"
-              strokeDasharray="18 260"
-              animate={{ strokeDashoffset: [278, 0] }}
-              transition={{
-                duration: 4.1,
-                delay: 1.1,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-          </g>
-        )}
-
-        {/* Central SoC / Edge AI Compute Die */}
-        <g>
-          <rect
-            x="290"
-            y="84"
-            width="220"
-            height="152"
-            rx="12"
-            fill="#0d0d0c"
-            stroke="#292823"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="304"
-            y="98"
-            width="192"
-            height="124"
-            rx="8"
-            fill="#080807"
-            stroke="#00698c"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
-
-          {/* Live Oscilloscope / Telemetry Waveform inside Die */}
+        {/* Flowing LiDAR / Harmonic Wave Ribbons */}
+        {WAVE_PATHS.map((d, idx) => (
           <motion.path
-            d="M 318 164 L 340 164 L 350 132 L 362 192 L 374 146 L 386 174 L 398 164 L 416 164 L 426 126 L 438 196 L 450 144 L 462 172 L 474 164 L 482 164"
-            stroke="#00698c"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            key={d}
+            d={d}
+            stroke={idx === 0 || idx === 4 ? "#0095c7" : "#00698c"}
+            strokeWidth={idx === 0 ? "1.6" : "1"}
+            strokeOpacity={0.65 - idx * 0.1}
             animate={
               shouldReduceMotion
                 ? {}
-                : { opacity: [0.65, 1, 0.65], pathLength: [0.85, 1, 0.85] }
+                : {
+                    y: [0, idx % 2 === 0 ? -8 : 8, 0],
+                    opacity: [0.35, 0.75, 0.35],
+                  }
             }
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            transition={{
+              duration: 5.5 + idx * 0.7,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
           />
+        ))}
 
-          {/* Die Header & Footer Micro-labels */}
-          <text
-            x="400"
-            y="116"
-            fill="#d7d7d7"
-            fillOpacity="0.7"
-            className="font-mono text-[9px] tracking-[0.26em]"
-            textAnchor="middle"
-          >
-            EDGE AI // EMBEDDED LINUX
-          </text>
-          <text
-            x="400"
-            y="212"
-            fill="#00698c"
-            className="font-mono text-[8.5px] tracking-[0.2em]"
-            textAnchor="middle"
-          >
-            CAN · UART · RTOS · V4L2 · ONNX
-          </text>
-        </g>
+        {/* Subtle Traveling Signal Pulses */}
+        {!shouldReduceMotion && (
+          <>
+            <motion.path
+              d={WAVE_PATHS[0]}
+              stroke="#7dd3fc"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeDasharray="36 420"
+              animate={{ strokeDashoffset: [456, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.path
+              d={WAVE_PATHS[2]}
+              stroke="#38bdf8"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeDasharray="24 460"
+              animate={{ strokeDashoffset: [0, 484] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+            />
+          </>
+        )}
 
-        {/* Corner Registration Ticks */}
-        <g stroke="#d7d7d7" strokeOpacity="0.25" strokeWidth="1">
-          <path d="M 20 32 V 20 H 32" />
-          <path d="M 768 20 H 780 V 32" />
-          <path d="M 20 288 V 300 H 32" />
-          <path d="M 768 300 H 780 V 288" />
-        </g>
+        {/* Bottom Vignette for Clean Avatar Overlap */}
+        <rect
+          x="0"
+          y="220"
+          width="800"
+          height="100"
+          fill="url(#hero-wave-fade)"
+        />
+        <defs>
+          <linearGradient id="hero-wave-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#080807" stopOpacity="0" />
+            <stop offset="100%" stopColor="#080807" stopOpacity="0.85" />
+          </linearGradient>
+        </defs>
       </svg>
     </div>
   );

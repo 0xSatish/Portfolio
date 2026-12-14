@@ -26,7 +26,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
         opacity: 1,
         transform: "translate3d(0, 0, 0)",
       }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration: 0.7,
         delay,

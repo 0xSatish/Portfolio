@@ -43,8 +43,7 @@ const ProjectsView = ({
       : projects.filter((project) => project.about === selectedCategory);
 
   return (
-    <Reveal delay={0.3}>
-      <Container className="">
+    <Container className="">
         <div className="flex items-center justify-between">
           {showHeading ? (
             <Heading
@@ -161,7 +160,6 @@ const ProjectsView = ({
           </Reveal>
         )}
       </Container>
-    </Reveal>
   );
 };
 

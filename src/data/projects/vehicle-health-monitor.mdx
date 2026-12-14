@@ -1,0 +1,40 @@
+---
+title: "Vehicle Health Monitor - ECU Digital Twin"
+shortTitle: "Vehicle Health Monitor"
+about: "Embedded Systems & Electronics"
+description: "Automotive Digital Twin and diagnostics platform simulating six ECUs over SocketCAN with ISO 14229 UDS fault injection and a live Next.js telemetry dashboard."
+image: ""
+stack: ["C", "Embedded Linux", "SocketCAN", "CAN Bus", "Next.js", "React", "TypeScript", "CMake"]
+github: "https://github.com/satish05112003/vehicle-health-monitor"
+live: "https://ecu-health-monitor.vercel.app/"
+timeline: "2026"
+role: "Embedded & Full-Stack Engineer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-10-15"
+---
+
+## Overview
+
+Vehicle Health Monitor is an Automotive Digital Twin and Safety Diagnostics Platform that simulates a distributed network of six Electronic Control Units (ECUs) communicating over a virtual Controller Area Network (CAN) bus.
+
+## Problem Statement
+
+Testing fault propagation, diagnostic trouble codes (DTCs), and safety lockouts across multi-ECU automotive networks is difficult without physical automotive test benches and CAN hardware analyzers.
+
+## Solution & My Contribution
+
+Built both the ANSI C (`C99`) POSIX-threaded ECU simulator over Linux `SocketCAN` and the interactive Next.js + Zustand Digital Twin dashboard.
+
+## Technical Architecture
+
+- **Virtual CAN & ECU Nodes (C99 / POSIX Threads):** Independent simulation loops for Engine (`0x40`), Brake (`0x10`), ABS (`0x20`), SRS Airbag (`0x30`), Fuel (`0x50`), and Battery Management (`0x60`) ECUs.
+- **Diagnostics & Fault Injection:** ISO 14229 UDS diagnostic services and a CLI/UI fault injector for simulating sensor cuts, overheating, and communication timeouts.
+- **Digital Twin UI (Next.js / TypeScript / Zustand):** WebSocket gateway relaying CAN frames to a real-time vehicle health HUD with pre-drive safety inspection and safe-stop interception.
+
+## Important Features
+
+- Live hexadecimal CAN frame monitoring and subsystem fault highlighting.
+- Interactive fault injection console triggering deterministic safe-stop deceleration.
+- CMake build system with Unity-based CTest unit and integration test suites.

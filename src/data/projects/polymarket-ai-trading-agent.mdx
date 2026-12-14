@@ -1,0 +1,40 @@
+---
+title: "Polymarket AI Trading Agent"
+shortTitle: "Polymarket AI Agent"
+about: "Edge AI & Machine Learning"
+description: "Real-time BTC short-term prediction and execution engine combining Binance WebSocket orderbook streams, XGBoost/LightGBM models, and replay backtesting."
+image: ""
+stack: ["Python", "XGBoost", "LightGBM", "FastAPI"]
+github: "https://github.com/satish05112003/BTC-AI"
+live: ""
+timeline: "2026"
+role: "ML & Backend Engineer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-06-15"
+---
+
+## Overview
+
+Polymarket AI Trading Agent is an asynchronous Python trading and market-analysis engine built for short-term 5-minute BTC prediction markets using live Binance WebSocket feeds and gradient-boosted classification models.
+
+## Problem Statement
+
+Short-horizon prediction markets exhibit rapid orderbook shifts and noisy price action, making manual monitoring and rule-based thresholds slow to react.
+
+## Solution & My Contribution
+
+Engineered the asynchronous `aiohttp` data ingestion, feature engineering, model evaluation, replay/backtesting harness, and Telegram monitoring controls.
+
+## Technical Architecture
+
+- **Live Market Data:** Maintains persistent WebSocket connections to Binance spot/orderbook feeds using `Python` and `aiohttp`.
+- **ML Prediction Pipeline:** Evaluates XGBoost, LightGBM, Random Forest, and Logistic Regression classifiers on rolling orderbook imbalance and volatility features (achieving validation AUC scores up to 0.9501 in offline evaluation).
+- **Backtesting & Controls:** Includes historical orderbook replay, risk-limit guards, and a Telegram Bot alert interface.
+
+## Important Features
+
+- Asynchronous WebSocket orderbook tracking and feature computation.
+- Replay and backtesting mode for strategy verification under simulated market conditions.
+- Real-time monitoring dashboard and Telegram notifications.

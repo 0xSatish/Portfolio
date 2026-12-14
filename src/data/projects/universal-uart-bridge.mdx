@@ -1,0 +1,33 @@
+---
+title: "Universal UART Bridge - Embedded Serial Telemetry & Protocol Adapter"
+shortTitle: "Universal UART Bridge"
+about: "Embedded Systems & Electronics"
+description: "Embedded UART serial bridge and host telemetry interface supporting configurable baud-rate framing, non-blocking ring-buffer RX/TX, and microcontroller diagnostics."
+image: ""
+stack: ["C", "Embedded C", "C++", "Python", "Arduino"]
+github: "https://github.com/0xSatish"
+live: ""
+timeline: "2026"
+role: "Embedded Systems Engineer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-09-18"
+---
+
+## Overview
+
+Universal UART Bridge is a lightweight embedded serial communication and host diagnostic bridge designed for reliable microcontroller-to-PC UART data framing and telemetry inspection.
+
+## Problem Statement
+
+Debugging microcontroller firmware across varying baud rates, packet formats, and noisy serial lines often leads to dropped bytes, framing errors, and fragmented host tooling.
+
+## Solution & My Contribution
+
+Built a non-blocking ring-buffer UART transport layer in Embedded C/C++ paired with a Python host listener for deterministic packet framing, baud-rate negotiation, and real-time serial telemetry logging.
+
+## Technical Architecture
+
+- **Firmware Transport Layer:** Interrupt-driven RX/TX ring buffers in Embedded C preventing byte loss during burst serial transfers.
+- **Host Diagnostic Bridge:** Python serial reader/writer handling configurable baud rates, frame checksum validation, and live console telemetry.

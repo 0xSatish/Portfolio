@@ -1,0 +1,34 @@
+---
+title: "AutoApply AI - Autonomous Job Discovery & Matching"
+shortTitle: "AutoApply AI"
+about: "Software & Developer Tools"
+description: "Autonomous job discovery, vector resume matching, and Playwright browser automation platform built with Next.js, FastAPI, PostgreSQL, Redis, Celery, and Qdrant."
+image: ""
+stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Qdrant", "Docker"]
+github: ""
+live: ""
+timeline: "2026"
+role: "Full-Stack & AI Systems Engineer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-08-25"
+---
+
+## Overview
+
+AutoApply AI is an autonomous job discovery, semantic resume matching, and application orchestration platform combining a Next.js dashboard, FastAPI backend, Celery/Redis workers, Qdrant vector search, and Playwright browser automation.
+
+## Problem Statement
+
+Job search across fragmented ATS portals (Greenhouse, Lever, Ashby, LinkedIn) requires repetitive manual filtering, resume matching, and form filling.
+
+## Solution & My Contribution
+
+Architected the multi-service pipeline integrating ATS board crawlers, Qdrant vector similarity matching, LLM-assisted screening answers, and headless Playwright form automation with live WebSocket telemetry.
+
+## Technical Architecture
+
+- **Backend & Queue:** FastAPI REST/WebSocket API, PostgreSQL, Redis broker, and Celery worker/beat scheduler.
+- **Semantic Matching:** Qdrant vector database for embedding-based job-to-resume matching and deduplication.
+- **Automation:** Playwright browser automation pool with semi-auto review and live status sync.

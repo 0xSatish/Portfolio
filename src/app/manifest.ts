@@ -1,18 +1,25 @@
 import type { MetadataRoute } from "next";
 
+import { siteConfig } from "@/config/meta";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nagalla Satish Portfolio",
-    short_name: "Satish Portfolio",
-    description: "Personal engineering portfolio of Nagalla Satish.",
+    name: `${siteConfig.name} | Edge AI & Embedded Systems Engineer`,
+    short_name: siteConfig.name,
+    description: siteConfig.desc,
     start_url: "/",
     display: "standalone",
-    background_color: "#080807",
-    theme_color: "#00698c",
+    background_color: "#0a0a0a",
+    theme_color: "#0a0a0a",
     icons: [
       {
         src: "/icon.png",
-        sizes: "any",
+        sizes: "512x512",
+        type: "image/png",
+      },
+      {
+        src: "/apple-touch-icon.png",
+        sizes: "180x180",
         type: "image/png",
       },
     ],

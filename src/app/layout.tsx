@@ -1,70 +1,111 @@
+import { Suspense } from "react";
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
+
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Toaster } from "sonner";
+
+import { UmamiAnalytics } from "@/components/analytics/UmamiAnalytics";
+import { CustomCursor } from "@/components/common/CustomCursor";
+import { Footer } from "@/components/common/Footer";
+import { Navbar } from "@/components/common/Navbar";
+import { NavigationProgress } from "@/components/common/NavigationProgress";
+import { OnekoCat } from "@/components/common/OnekoCat";
+import { PreloaderWrapper } from "@/components/common/PreloaderWrapper";
+import { Quote } from "@/components/common/Quote";
+import { Reveal } from "@/components/common/Reveal";
+import SwarmTrigger from "@/components/common/SwarmTrigger";
+import { archivo } from "@/config/font";
+import { siteConfig } from "@/config/meta";
+import { AppProviders } from "@/providers/AppProviders";
+
 import "./globals.css";
-import RadialCursor from "@/components/ui/RadialCursor";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const rengok = localFont({
-  src: "../fonts/Rengok.ttf",
-  variable: "--font-rengok",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
-  title: "Nagalla Satish | Embedded Systems, AI & Web3 Engineer",
-  description: "Personal engineering portfolio of Nagalla Satish. Specializing in bare-metal firmware design, machine learning workflows, and decentralized smart contracts.",
-  keywords: ["Nagalla Satish", "Embedded Systems", "AI Engineer", "Web3 Developer", "ECE NIT Agartala", "Solidity Smart Contracts", "Firmware Engineer"],
-  authors: [{ name: "Nagalla Satish" }],
-  creator: "Nagalla Satish",
-  metadataBase: new URL("https://satish-nagalla.vercel.app"),
+  metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: siteConfig.url,
+  },
+  title: {
+    default: `${siteConfig.name} - Edge AI & Embedded Systems Engineer`,
+    template: `%s | ${siteConfig.name}`,
+  },
+
+  description: siteConfig.desc,
+
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://satish-nagalla.vercel.app",
-    title: "Nagalla Satish | Embedded Systems, AI & Web3 Engineer",
-    description: "Personal engineering portfolio of Nagalla Satish. Specializing in bare-metal firmware design, machine learning workflows, and decentralized smart contracts.",
-    siteName: "Nagalla Satish Portfolio",
+    url: siteConfig.url,
+    title: `${siteConfig.name} - Edge AI & Embedded Systems Engineer`,
+    description: siteConfig.desc,
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1080,
+        height: 1080,
+        alt: `${siteConfig.name} Portfolio Preview`,
+      },
+    ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Nagalla Satish | Embedded Systems, AI & Web3 Engineer",
-    description: "Personal engineering portfolio of Nagalla Satish. Specializing in bare-metal firmware design, machine learning workflows, and decentralized smart contracts.",
+    title: `${siteConfig.name} - Edge AI & Embedded Systems Engineer`,
+    description: siteConfig.desc,
+    images: [siteConfig.ogImage],
   },
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+
+  robots: {
+    index: true,
+    follow: true,
   },
-  manifest: "/manifest.webmanifest",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${rengok.variable} h-full scroll-smooth antialiased`}
+      className={`${archivo.className} h-full antialiased`}
+      suppressContentEditableWarning
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col relative z-10 selection:bg-[#00698c]/30 selection:text-white">
-        <RadialCursor />
-        {children}
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              document.documentElement.classList.add("js");
+              try {
+                if (sessionStorage.getItem("has_seen_preloader") === "true") {
+                  document.documentElement.dataset.preloaderSeen = "true";
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
+      <body className="flex min-h-full flex-col">
+        <PreloaderWrapper />
+        <Suspense fallback={null}>
+          <AppProviders>
+            <NavigationProgress />
+            <Toaster richColors position="top-right" />
+            <CustomCursor />
+            <Navbar />
+            <OnekoCat />
+            {children}
+            <SwarmTrigger />
+            <Reveal delay={0.2}>
+              <Quote />
+            </Reveal>
+            <Footer />
+            <Analytics />
+            <UmamiAnalytics />
+            <SpeedInsights />
+          </AppProviders>
+        </Suspense>
       </body>
     </html>
   );
 }
-

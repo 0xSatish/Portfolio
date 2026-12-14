@@ -1,0 +1,40 @@
+---
+title: "Smart Assistive Stick - Embedded IoT & Caregiver System"
+shortTitle: "Smart Assistive Stick"
+about: "Embedded Systems & Electronics"
+description: "Arduino-based obstacle detection stick paired with HC-05 Bluetooth, Android voice alerts, live GPS tracking, and Firebase Realtime Database SOS monitoring."
+image: ""
+stack: ["Arduino", "Embedded C", "C++", "Android", "Firebase"]
+github: "https://github.com/satish05112003/SmartAssistiveStick"
+live: ""
+timeline: "2025"
+role: "Embedded & Android Developer"
+team: "Academic Project"
+status: "Completed"
+isPublished: true
+date: "2026-09-25"
+---
+
+## Overview
+
+Smart Assistive Stick is an end-to-end assistive safety platform combining Arduino hardware sensing, a user-facing Android mobile app (`SmartAssistiveStickApp`), and a caregiver monitoring app (`Caregiver`) backed by Firebase.
+
+## Problem Statement
+
+Visually impaired individuals face hazards from ground-level and low-hanging obstacles, while caregivers lack real-time location visibility and immediate SOS alert channels during emergencies.
+
+## Solution & My Contribution
+
+Integrated the Arduino microcontroller and ultrasonic sensing layer with an HC-05 Bluetooth serial bridge, two companion Android apps, and Firebase cloud synchronization.
+
+## Technical Architecture
+
+- **Hardware Layer:** Arduino board with HC-SR04 ultrasonic sensors, buzzer, vibration motor, and HC-05 Bluetooth module over `SoftwareSerial`.
+- **User Mobile App (`SmartAssistiveStickApp`):** Parses incoming Bluetooth distance events to deliver audio voice guidance, haptic feedback, and SOS triggers.
+- **Cloud & Caregiver App (`Caregiver`):** Streams GPS coordinates and alert states through Firebase Realtime Database/Firestore for live caregiver map tracking.
+
+## Important Features
+
+- Real-time ultrasonic obstacle detection for indoor and outdoor navigation.
+- Bluetooth serial communication between Arduino firmware and Android.
+- Live GPS location sharing and emergency SOS alerting to linked caregivers.

@@ -1,0 +1,34 @@
+---
+title: "Environment Safety Alert System"
+shortTitle: "Environment Safety Alert"
+about: "Embedded Systems & Electronics"
+description: "Real-time multi-sensor safety system using Arduino Uno with MQ2 gas, DHT22 temperature, and flame sensors with priority-based ISR alerting."
+image: ""
+stack: ["Arduino", "Embedded C++", "C++"]
+github: "https://github.com/satish05112003/Environment-Safety-Alert-System"
+live: ""
+timeline: "2025"
+role: "Embedded Systems Developer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-09-20"
+---
+
+## Overview
+
+A real-time multi-sensor hazard detection system built on Arduino Uno integrating MQ2 gas/smoke, DHT22 temperature/humidity, and optical flame sensors.
+
+## Problem Statement
+
+Delayed detection of gas leaks, fire, and abnormal thermal spikes in enclosed environments increases safety risks.
+
+## Solution & My Contribution
+
+Designed the sensor acquisition loop, priority-based alert state machine (`Fire > Gas > Temperature`), and buzzer/LED/LCD output interfaces in Embedded C++.
+
+## Technical Architecture
+
+- **Sensors:** MQ2 gas sensor, DHT22 temperature/humidity sensor, and optical flame sensor wired to Arduino Uno.
+- **Alert Priority:** Hardware-interrupt-driven flame detection taking highest precedence over gas and temperature thresholds.
+- **Feedback:** Piezo buzzer, status LEDs, and I2C 16x2 LCD telemetry display.

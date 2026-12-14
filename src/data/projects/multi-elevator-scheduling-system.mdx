@@ -1,0 +1,33 @@
+---
+title: "Multi-Elevator Scheduling System"
+shortTitle: "Elevator Scheduler"
+about: "Embedded Systems & Electronics"
+description: "Modular ANSI C multi-elevator dispatch simulator using distance-and-direction cost evaluation and struct-based state machines."
+image: ""
+stack: ["C", "Git"]
+github: "https://github.com/satish05112003/Multi-Elevator-Scheduling-System"
+live: ""
+timeline: "2025"
+role: "Systems & C Developer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-09-01"
+---
+
+## Overview
+
+A C-based multi-elevator scheduling simulator modeling real-time hall-call dispatching, car movement, and state transitions across multiple elevator cars.
+
+## Problem Statement
+
+Uncoordinated elevator dispatch increases passenger wait times when hall calls are assigned without accounting for car direction, current floor, and queue depth.
+
+## Solution & My Contribution
+
+Built the modular C scheduling engine, struct-based car state machines (`IDLE`, `MOVING_UP`, `MOVING_DOWN`, `DOOR_OPEN`), and step-by-step simulation logger.
+
+## Technical Architecture
+
+- **Dispatch Cost Function:** Evaluates distance to target floor, direction alignment, and pending request queue depth.
+- **State Machine:** Pure C structs tracking per-elevator floor, direction, and stop queues.

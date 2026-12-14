@@ -1,0 +1,34 @@
+---
+title: "Arduino Traffic Light & Pedestrian Crossing Controller"
+shortTitle: "Traffic Light Controller"
+about: "Embedded Systems & Electronics"
+description: "Bare-metal microcontroller traffic signal and pedestrian crossing controller on Arduino UNO using non-blocking timing, GPIO interrupts, and UART telemetry."
+image: ""
+stack: ["Embedded C", "Arduino", "C"]
+github: "https://github.com/satish05112003/Traffic-Light-Pedestrian-Crossing-Controller"
+live: ""
+timeline: "2025"
+role: "Firmware Developer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-09-10"
+---
+
+## Overview
+
+Microcontroller-based traffic signal controller simulating a 3-state (Green, Yellow, Red) intersection with event-driven pedestrian crossing override on Arduino UNO.
+
+## Problem Statement
+
+Fixed-cycle traffic lights cannot respond immediately to pedestrian crossing requests without causing unsafe delays or blocking microcontroller execution.
+
+## Solution & My Contribution
+
+Implemented a non-blocking Finite State Machine (FSM) in Embedded C/C++ with GPIO push-button interrupt handling and 9600-baud UART serial state logging.
+
+## Technical Architecture
+
+- **Finite State Machine:** Deterministic 3-stage traffic phase transitions paired with pedestrian walk signals.
+- **GPIO Interrupts:** Push-button input triggers safe Yellow-to-Red transition without blocking `delay()` loops.
+- **Serial Telemetry:** 9600-baud UART diagnostics validating state transitions in real time.

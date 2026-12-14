@@ -1,0 +1,38 @@
+---
+title: "Edgecad - AI Parametric 3D CAD Studio"
+shortTitle: "Edgecad"
+about: "Edge AI & Machine Learning"
+description: "Browser-native AI-assisted parametric B-Rep 3D CAD studio powered by build123d and OpenCASCADE, with serverless Modal geometry compute and multi-chain USDC billing."
+image: ""
+stack: ["Next.js", "React", "TypeScript", "Three.js", "Python", "FastAPI", "OpenCASCADE", "Modal", "Supabase", "Solana"]
+github: ""
+live: "https://edgecad.vercel.app/"
+timeline: "2026"
+role: "Solo Full-Stack, Cloud & CAD Systems Engineer"
+team: "Solo"
+status: "Building"
+isPublished: true
+date: "2026-12-15"
+---
+
+## Overview
+
+Edgecad is a browser-native, AI-assisted parametric B-Rep 3D CAD studio powered by `build123d` and OpenCASCADE. Engineers describe mechanical parts or enclosures in plain language, inspect live cross-sections and manifold telemetry in WebGL, and export production `.STEP`, `.STL`, `.3MF`, and `.GLB` manufacturing artifacts with zero local CAD installation. Version 1 is live in production while active feature development continues.
+
+## Problem Statement
+
+Traditional parametric B-Rep CAD tools require heavy desktop installations, proprietary file lock-in, and manual feature-tree authoring, while browser-based AI 3D generators typically output non-parametric triangle meshes that cannot be machined or edited cleanly. Edgecad bridges this gap by combining a high-density WebGL engineering workbench with a self-healing AI coding agent that compiles natural-language prompts into inspectable `build123d` Python scripts.
+
+## System Architecture
+
+- **WebGL Studio & Editor:** Next.js 15 App Router, React 19, Three.js / React Three Fiber viewport with Fusion/Onshape/SolidWorks orbit controls, Perspective/Orthographic toggle, 3D ViewCube, live X/Y/Z Section Plane clipping, Caliper point-to-point distance measurement, Exploded View, and Monaco Editor.
+- **Parametric Slider Engine:** Auto-extracts top-level `UPPER_CASE` Python constants into live millimeter sliders (`Apply to script` rebuilds directly via the geometry worker with zero LLM tokens).
+- **Serverless OpenCASCADE Compute:** Packaged `cad-worker` as a Modal ASGI app (FastAPI, Python 3.11, `build123d`, `trimesh`, 2048 MiB RAM) with subprocess-isolated execution, manifold & DFM validation, and cold-wake retry handling.
+- **Self-Healing AI Pipeline:** Multi-model OpenRouter SSE failover with live partial Python streaming and up to 3 automatic self-healing retries feeding line-numbered scripts and OpenCASCADE tracebacks back to the model.
+- **Auth, Vault & Multi-Chain Billing:** First-party `/sb/*` proxy and unified SSR cookies, server-side Google OAuth (`signInWithIdToken`), AES-256-GCM encrypted BYOK key storage, and on-chain USDC/USDT verification across Base, Arbitrum, Polygon (`viem`), and Solana (`@solana/web3.js`).
+
+## Key Features
+
+- **4-Stage Live Build Execution:** `1. Planning geometry` → `2. Writing Edgecad script` → `3. Manifold & DFM check` → `4. Tessellating preview`.
+- **Manufacturing Exports:** Watertight `.STEP`, `.STL`, `.3MF`, and `.GLB` exports with immutable version snapshots (`v1.0`, `v1.1`, ...) and one-click revert.
+- **Mobile-First Studio:** Responsive `<lg` bottom tab bar switching full-width between `3D Viewport` and `AI Agent`, plus a sticky `220vh` BMW M4 G82 wind-tunnel 3D showcase on desktop.

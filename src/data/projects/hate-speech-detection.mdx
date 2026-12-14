@@ -1,0 +1,34 @@
+---
+title: "AI-Based Hate Speech and Abusive Language Detection"
+shortTitle: "Hate Speech Detection"
+about: "Edge AI & Machine Learning"
+description: "Real-time NLP text classification pipeline with TF-IDF vectorization, FastAPI inference backend, and a Chrome Extension for inline comment labeling."
+image: ""
+stack: ["Python", "FastAPI", "Scikit-Learn", "NLP", "JavaScript"]
+github: "https://github.com/satish05112003/satish05112003-sentiment_analysis_using_ML"
+live: "https://colab.research.google.com/drive/1lSHp_23n_Yu7svgMwj75TRTeE_RZpSBo?usp=sharing"
+timeline: "2025"
+role: "ML & Backend Developer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-05-20"
+---
+
+## Overview
+
+A real-time NLP moderation system that classifies social media text as Hate, Offensive, or Neutral and surfaces inline warnings via a Chrome Extension.
+
+## Problem Statement
+
+Platform-side moderation often lags behind live comment streams on social media sites.
+
+## Solution & My Contribution
+
+Implemented the text preprocessing and TF-IDF + Scikit-Learn classification pipeline, wrapped it in a FastAPI REST service, and built a Chrome Extension to inspect and label page comments inline.
+
+## Technical Architecture
+
+- **NLP Pipeline:** Tokenization, stop-word removal, lemmatization, and TF-IDF n-gram vectorization in Python.
+- **Inference API:** Asynchronous FastAPI endpoint serving multi-class predictions.
+- **Browser Integration:** Manifest V3 Chrome Extension parsing DOM comment nodes on Twitter/X, YouTube, and Instagram.

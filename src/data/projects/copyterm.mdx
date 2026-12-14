@@ -1,0 +1,34 @@
+---
+title: "CopyTerm - Terminal Session Capture Utility"
+shortTitle: "CopyTerm"
+about: "Software & Developer Tools"
+description: "Cross-platform terminal history capture utility with per-terminal session isolation, clear-command epoch boundaries, ANSI sanitization, and IDE xterm.js bridge."
+image: ""
+stack: ["Python", "TypeScript", "Embedded Linux", "Git"]
+github: "https://github.com/0xSatish/Copyterm"
+live: ""
+timeline: "2026"
+role: "Systems & Tooling Developer"
+team: "Solo"
+status: "Completed"
+isPublished: true
+date: "2026-08-20"
+---
+
+## Overview
+
+CopyTerm (`cpt`) is a zero-dependency Python terminal session capture utility paired with a VS Code and Antigravity IDE extension (`copyterm-terminal-bridge`) for clean, isolated terminal output copying.
+
+## Problem Statement
+
+Developers working across multiple concurrent terminal panes struggle with mixed command histories, ANSI escape clutter, scrolled-off buffer output, and accidentally copying sensitive tokens when sharing logs.
+
+## Solution & My Contribution
+
+Designed and implemented the Python core engine (`copyterm.py`) with Windows/POSIX process-ancestor session resolution and the TypeScript IDE bridge connecting directly to `xterm.js` terminal buffers.
+
+## Technical Architecture
+
+- **Per-Terminal Session Isolation:** Resolves process ancestor chains (Win32 Toolhelp32 / POSIX PIDs) to isolate capture buffers per terminal instance.
+- **Capture Epoch Model:** Treats `clear` commands as epoch boundaries so copied output only includes the active working session.
+- **Sanitization & Redaction:** Strips CSI/OSC ANSI escape sequences, shell integration markers, and redacts sensitive secrets before copying to clipboard.
